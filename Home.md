@@ -93,7 +93,7 @@ This means that you redefine `addfocus` for this pilot, and when the method `end
 Actions in general require some user interaction, they are therefore asynchronous. 
 The main method to create a new action is:
 `this.doaction(array of actions, string, optional function)`
-* array of action: actions can be created by a call to `this.newaction(function, string)`, where the function corresponds to what is done when the action is resolved, and the string is a constant that will show the icon for the action. All predefined strings can be found in the array `AINDEX` of `units.js`. Some predefined arrays of actions can also be obtained through `this.getactionlist()`, `this.getcritactionlist()`, `this.getupgactionlist()` and `this.getactionbaractionlist()` that return respectively all actions for a pilot, only actions given by critical received, only actions provided by upgrades, or in the action bar. 
+* array of action: action arrays can be created by a call to `this.newaction(function, string)`, where the function corresponds to what is done when the action is resolved, and the string is the type of (predefined) action. All predefined strings can be found in the array `AINDEX` of `units.js`. Some predefined arrays of actions can also be obtained through `this.getactionlist()`, `this.getcritactionlist()`, `this.getupgactionlist()` and `this.getactionbaractionlist()` that return respectively all actions for a pilot, only actions given by critical received, only actions provided by upgrades, or in the action bar. 
 * a string: this will be printed in the console before the action is chosen. 
 * the optional function: must return a boolean. If true, it says that the action can be done. Otherwise, the action is skipped. By default, the method `this.candoaction` is applied.
 
@@ -106,3 +106,9 @@ The method `doaction` returns a promise, that is resolved when the action has te
 This line launches an action to add a focus: the user will see a focus symbol and a "skip" button. If he chooses the focus, the type will be equal to "FOCUS", otherwise to null.
 
 `doaction` is asynchronous, it means that it returns before the action has terminated. If multiple actions are launched with `doaction`, they are put automatically in a queue and executed in turn. 
+Even if multiple `doaction` are called for the same pilot during a turn, only one action of the same type can only be chosen once. This is done automatically, and you can pass the same array of actions each time. 
+
+### Define a complex action 
+### Add a dice modifier
+### Add an "after attack/defense" effect
+..to be continued
