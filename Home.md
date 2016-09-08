@@ -92,7 +92,9 @@ This means that you redefine `addfocus` for this pilot, and when the method `end
 
 Actions in general require some user interaction, they are therefore asynchronous. 
 The main method to create a new action is:
-`this.doaction(array of actions, string, optional function)`
+```javascript
+this.doaction(array of actions, string, optional function)
+```
 * array of action: action arrays can be created by a call to `this.newaction(function, string)`, where the function corresponds to what is done when the action is resolved, and the string is the type of (predefined) action. All predefined strings can be found in the array `AINDEX` of `units.js`. Some predefined arrays of actions can also be obtained through `this.getactionlist()`, `this.getcritactionlist()`, `this.getupgactionlist()` and `this.getactionbaractionlist()` that return respectively all actions for a pilot, only actions given by critical received, only actions provided by upgrades, or in the action bar. 
 * a string: this will be printed in the console before the action is chosen. 
 * the optional function: must return a boolean. If true, it says that the action can be done. Otherwise, the action is skipped. By default, the method `this.candoaction` is applied.
