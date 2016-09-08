@@ -80,7 +80,7 @@ With wrappers, you can also unwrap. This way, you define behaviors or triggering
 ```
    this.addtarget.unwrap(this);
 ```
-This only works for wrapped methods. The parameter of the unwrapper is an object that must be the source of the wrapper to remove. It's possible to have multiple wrappers on the same method, with different sources. This removes only one type of wrapper. 
+This only works for wrapped methods. The parameter of the unwrapper is an object that must be the source of the wrapper to remove. It's possible to have multiple wrappers on the same method, with different sources. This removes only wrapper of the same source. 
 
 Sometimes you want to redefine a behavior only until another method is called. You could redefine this method (wrapping it) in order to call the `unwrap` method. Actually, this can be done in a simpler way, by calling `unwrapper`:
 ```
@@ -106,7 +106,7 @@ The method `doaction` returns a promise, that is resolved when the action has te
 This line launches an action to add a focus: the user will see a focus symbol and a "skip" button. If he chooses the focus, the type will be equal to "FOCUS", otherwise to null.
 
 `doaction` is asynchronous, it means that it returns before the action has terminated. If multiple actions are launched with `doaction`, they are put automatically in a queue and executed in turn. 
-Even if multiple `doaction` are called for the same pilot during a turn, only one action of the same type can only be chosen once. This is done automatically, and you can pass the same array of actions each time. 
+Even if multiple `doaction` are called for the same pilot during a turn, only one action of the same type can be executed. This is restriction is checked automatically, and you can pass the same array of actions each time. 
 
 ### Define a complex action 
 ### Add a dice modifier
