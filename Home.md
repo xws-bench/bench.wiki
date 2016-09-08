@@ -54,12 +54,13 @@ We see now how to define specific effects and rulings for a pilot. Most of the e
 ### Wrapping methods
 All the pilots defined in `src/pilots.js` are inheriting of a `Unit` class, defined in `src/units.js`. This class defines the basic behavior of all pilots, but does not depend at all on any pilot. The special features of a pilot are defined in its initializer, through the `init()` function (no return value), written for each pilot in `src/pilots.js`. 
 
-We will see several ways to write this special behavior. The most important one is to redefine the basic behavior of a unit. This is done through **wrappers**. All pilots are inheriting a `addtarget(t)` method for instance, adding a blue target to the pilot and a red one to the unit `t`. When you call `this.addtarget(t)`, this is the same as `Unit.prototype.addtarget.call(this,t)`, by inheritance (javascript lightweight inheritance). If you want to redefine the method for this pilot, you can do it like this, inside the initializer of the pilot:
+We will see several ways to write this special behavior. The most important one is to redefine the basic behavior of a unit. This is done through **wrappers**. All pilots are inheriting a `addtarget(t)` method for instance, adding a blue target to the pilot and a red one to the unit `t`. When you call `this.addtarget(t)`, this is the same as `Unit.prototype.addtarget.call(this,t)`, by inheritance (javascript lightweight inheritance). If you want to redefine the method for this pilot, you can do it using one of the two following methods, inside the initializer of the pilot:
 * `this.wrap_after("addtarget", this, function(t,r) {..} );`
 * `this.wrap_before("addtarget", this, function(t) {..} );`
+
 Let's consider the first one, and assume the function you give as parameter is the function `f`. Then, whenever the method `this.addtarget(t)` is called, now it's `f.call(this,t,Unit.prototype.addtarget.call(this,t))`.
 
-`f` applies after the initial method, creating a chain of effects. The last parameter of `f` corresponds to the return value of the wrapped function. `f` should return also some value.  Here, for `addtarget`, no value is returned so this last parameter can be ignored. The second parameter of the wrapping call is the source of the effect, here the pilot himself (`this`). 
+`f` is called after the initial method is called, creating a chain of effects. The last parameter of `f` corresponds to the return value of the wrapped function. `f` should return also some value. If we add again a wrapper on `addfocus`, then whenever `addfocus` is called, the prototype function is called, then `f` and then the new function added. For `addtarget`, no value is returned so this last parameter can be ignored. The second parameter of the wrapping call is the source of the effect, here the pilot himself (`this`). 
 As an example, we could write for our pilot:
 
 ```javascript
@@ -71,9 +72,9 @@ As an example, we could write for our pilot:
 ```
 This pilot will have a focus token each time he targets a unit.
  
-Now for the second wrapper, it's simpler, the function `f` is called before the initial method is called. There is no parameter transmission though, no return value used. 
+Now for the second wrapper, it's simpler, the function `f` is called **before** the initial method is called. There is no parameter transmission, no return value used. 
 
-Plenty of functions in Unit class can be wrapped. Many functions actually do nothing, they are just placeholders, waiting to be wrapped. This is the case for instance for `endactivationphase`. Some methods, described here, should not be wrapped (like all methods for wrappers or actions)
+Plenty of functions in Unit class can be wrapped. Many functions actually do nothing, they are just placeholders, waiting to be wrapped. This is the case for instance for `endactivationphase`. Some methods however, described here, should not be wrapped (like all methods for wrappers or actions)
 
 ### Unwrapping
 With wrappers, you can also unwrap. This way, you define behaviors or triggering effects only for a limited time. To remove the previous effect, just use `unwrap`:
@@ -91,11 +92,11 @@ This means that you redefine `addfocus` for this pilot, and when the method `end
 ### Add an action
 
 Actions in general require some user interaction, they are therefore asynchronous. 
-The main method to create a new action is:
+The main method to launch a new action is:
 ```javascript
 this.doaction(array of actions, string, optional function)
 ```
-* array of action: action arrays can be created by a call to `this.newaction(function, string)`, where the function corresponds to what is done when the action is resolved, and the string is the type of (predefined) action. All predefined strings can be found in the array `AINDEX` of `units.js`. Some predefined arrays of actions can also be obtained through `this.getactionlist()`, `this.getcritactionlist()`, `this.getupgactionlist()` and `this.getactionbaractionlist()` that return respectively all actions for a pilot, only actions given by critical received, only actions provided by upgrades, or in the action bar. 
+* array of action: the array of action that can be executed. The user will choose only one of them. Action arrays can be created by a call to `this.newaction(function, string)`, where the function corresponds to what is done when the action is resolved, and the string is the type of (predefined) action. All predefined strings can be found in the array `AINDEX` of `units.js`. Some predefined arrays of actions can also be obtained through `this.getactionlist()`, `this.getcritactionlist()`, `this.getupgactionlist()` and `this.getactionbaractionlist()` that return respectively all actions for a pilot, only actions given by critical received, only actions provided by upgrades, or in the action bar. 
 * a string: this will be printed in the console before the action is chosen. 
 * the optional function: must return a boolean. If true, it says that the action can be done. Otherwise, the action is skipped. By default, the method `this.candoaction` is applied.
 
@@ -105,7 +106,7 @@ The method `doaction` returns a promise, that is resolved when the action has te
      if (type!=null) log("a focus is added");
   )} 
 ```
-This line launches an action to add a focus: the user will see a focus symbol and a "skip" button. If he chooses the focus, the type will be equal to "FOCUS", otherwise to null.
+This line launches an action to add a focus: the user will see a focus symbol and a "skip" button, and "add a focus?" will be printed in the console. If he chooses the focus, the type will be equal to "FOCUS", otherwise to null.
 
 `doaction` is asynchronous, it means that it returns before the action has terminated. If multiple actions are launched with `doaction`, they are put automatically in a queue and executed in turn. 
 Even if multiple `doaction` are called for the same pilot during a turn, only one action of the same type can be executed. This is restriction is checked automatically, and you can pass the same array of actions each time. 
