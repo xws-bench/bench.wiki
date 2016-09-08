@@ -22,7 +22,7 @@ The whole sources can be downloaded locally and the site can be tested through t
 
 # Creating a new unit
 
-This is a short tutorial on how to create new pilots.
+This is a short tutorial on how to create new pilots. To make all tests safely, it's better to clone the repository and modify only the local files. The whole site and combat simulation can work locally. 
 
 ## Basic pilot creation
 Here are the list of modifications you have to do in order to create a new simple unit:
