@@ -62,7 +62,7 @@ Let's consider the first one, and assume the function you give as parameter is t
 `f` applies after the initial method, creating a chain of effects. The last parameter of `f` corresponds to the return value of the wrapped function. `f` should return also some value.  Here, for `addtarget`, no value is returned so this last parameter can be ignored. The second parameter of the wrapping call is the source of the effect, here the pilot himself (`this`). 
 As an example, we could write for our pilot:
 
-```
+```javascript
  init: function() {
      this.wrap_after("addtarget",this,function(t) {
         this.addfocustoken();
@@ -77,13 +77,13 @@ Plenty of functions in Unit class can be wrapped. Many functions actually do not
 
 ### Unwrapping
 With wrappers, you can also unwrap. This way, you define behaviors or triggering effects only for a limited time. To remove the previous effect, just use `unwrap`:
-```
+```javascript
    this.addtarget.unwrap(this);
 ```
 This only works for wrapped methods. The parameter of the unwrapper is an object that must be the source of the wrapper to remove. It's possible to have multiple wrappers on the same method, with different sources. This removes only wrapper of the same source. 
 
 Sometimes you want to redefine a behavior only until another method is called. You could redefine this method (wrapping it) in order to call the `unwrap` method. Actually, this can be done in a simpler way, by calling `unwrapper`:
-```
+```javascript
    this.wrap_after("addfocus", this, function(){...}).unwrapper("endround");
 ```
 This means that you redefine `addfocus` for this pilot, and when the method `endround` of this pilot (the same one) will be called, it will unwrap `addfocus`. The unwrapping will occur at the end of `endround`. 
@@ -98,7 +98,7 @@ The main method to create a new action is:
 * the optional function: must return a boolean. If true, it says that the action can be done. Otherwise, the action is skipped. By default, the method `this.candoaction` is applied.
 
 The method `doaction` returns a promise, that is resolved when the action has terminated. The parameter passed to `done` is null if the action was skipped by the user, a string otherwise (the same as the one used by `newaction`). For instance:
-```
+```javascript
   this.doaction([this.newaction(this.addfocustoken,"FOCUS")],"add a focus ?").done(function(type) {
      if (type!=null) log("a focus is added");
   )} 
