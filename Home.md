@@ -45,7 +45,8 @@ Here are the list of modifications you have to do in order to create a new simpl
 
 2. Create an entry in `data/xws.json`, with the first string a shorter, simpler version of the pilot's name. Essentially, remove blanks and quotes. The second string is the pilot's name. The string made by first string with `-edition`, removing blanks, all in lower case, will be the xws encoding of the pilot. This must be unique for this pilot.
 3. Add an entry in `data/strings.en.json`, if there is any special ruling. Each entry in the `pilot` table, depending on the pilot's name, defines the text of the ruling. For any foreign language, a similar file exists, such as  `data/strings.fr.json` for French. Define there the ruling in French and the translation of the pilot's name.
-
+4. Add an image file in 'png/faction/xwsname-edition.png' or 'png/faction/xwsname.png' if there is no edition. The xws name corresponds to the first entry corresponding to the pilot in `data/xws.json`. The image should be 184x75.
+ 
 You're done, and you can create your own generic pilots! To create a entirely new ship, create a new entry in `data/ships.json` (fairly simple).
 
 ## More complex pilots
