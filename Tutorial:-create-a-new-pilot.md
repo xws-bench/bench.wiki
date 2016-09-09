@@ -1,5 +1,3 @@
-# Creating a new unit
-
 This is a short tutorial on how to create new pilots. To make all tests safely, it's better to clone the repository and modify only the local files. The whole site and combat simulation can work locally. 
 
 ## Basic pilot creation
