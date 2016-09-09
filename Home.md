@@ -1,5 +1,3 @@
-# Squadron Benchmark Dev Corner
-
 X-Wing Squadron Benchmark (XWS-bench) is an un-official online adaptation of [X-Wings Miniature](https://www.fantasyflightgames.com/en/products/x-wing/) game into a web-app.  
 The web app itself is available on the page [xws-bench](http://xws-bench.github.io/bench/index.html), as github pages. 
 
